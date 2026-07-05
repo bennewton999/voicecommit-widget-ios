@@ -17,26 +17,23 @@ for transcription — no webview, no JS.
 
 ## Install
 
-Swift Package Manager. Note: SPM resolves a remote dependency from a git repo's **root**
-`Package.swift`, and can't point at a subdirectory of a repo. Because this package
-currently lives inside the `voicecommit` monorepo, pick one of:
-
-**A. Dedicated repo (recommended for versioned releases).** Once this package lives in its
-own repo (e.g. `voicecommit-widget-ios`) with tagged releases:
+Swift Package Manager. In Xcode: **File → Add Package Dependencies…**, enter the repo URL,
+and pick the `1.0.0` version. Or add it to `Package.swift`:
 
 ```swift
 .package(url: "https://github.com/bennewton999/voicecommit-widget-ios.git", from: "1.0.0")
 ```
 
-**B. Local path (side-by-side checkouts).** If the consuming app and the `voicecommit`
-repo are cloned next to each other:
+Then add the product to your target:
 
 ```swift
-.package(path: "../voicecommit/voicecommit-widget-ios")
+.target(name: "YourApp", dependencies: [
+    .product(name: "VoiceCommitWidget", package: "voicecommit-widget-ios")
+])
 ```
 
-**C. Git submodule.** Vendor this folder into the app as a submodule, then reference it
-with a local `.package(path:)`.
+> Developing the SDK alongside an app? Use a local checkout instead:
+> `.package(path: "../voicecommit-widget-ios")`.
 
 Then add `VoiceCommitWidget` to your target's dependencies. In Xcode you can also use
 **File → Add Package Dependencies…** with the git URL (option A) or **Add Local…** (B/C).
