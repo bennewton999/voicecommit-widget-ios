@@ -43,7 +43,7 @@ Then add `VoiceCommitWidget` to your target's dependencies. In Xcode you can als
 1. In the VoiceCommit dashboard, create a widget. Choose the submission type
    (`feedback-dashboard`, or `github-issue` to open issues in your repo).
 2. Add an entry to the widget's **allowed domains**. Native apps have no real origin,
-   so pick a stable identifier for the app — e.g. `spotter.app`. This string is how the
+   so pick a stable identifier for the app — e.g. `heyspotter.app`. This string is how the
    SDK authenticates; the SDK sends it as both the request body `domain` and an
    `Origin: https://<domain>` header.
 3. Copy the **widget id**.
@@ -76,7 +76,7 @@ import VoiceCommitWidget
 @main
 struct SpotterApp: App {
     init() {
-        VoiceCommitWidget.configure(widgetId: "YOUR_WIDGET_ID", domain: "spotter.app")
+        VoiceCommitWidget.configure(widgetId: "YOUR_WIDGET_ID", domain: "heyspotter.app")
     }
     // ...
 }
